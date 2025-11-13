@@ -1,7 +1,7 @@
 variable "project_name"{}
 
 variable "ami" {
-    default = "ami-052064a798f08f0d3"
+    default = "ami-03695d52f0d883f65"
 }
 
 variable "cpu" {
@@ -32,6 +32,6 @@ variable "pub_sub_2b_id" {}
 variable "pri_sub_3a_id" {}
 variable "pri_sub_4b_id" {}
 
-variable "public_tg_arn" {}
+#variable "public_tg_arn" {}
 variable "private_tg_arn" {}
 

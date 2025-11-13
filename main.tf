@@ -49,7 +49,7 @@ module "asg" {
   pub_sub_2b_id = module.vpc.pub_sub_2b_id
   pri_sub_3a_id = module.vpc.pri_sub_3a_id
   pri_sub_4b_id = module.vpc.pri_sub_4b_id
-  public_tg_arn  = module.alb.public_tg_arn
+#  public_tg_arn  = module.alb.public_tg_arn
   private_tg_arn = module.alb.private_tg_arn
 }
 

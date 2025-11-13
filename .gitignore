@@ -1,0 +1,9 @@
+# Ignore Terraform provider plugins
+.terraform/
+
+# Ignore Terraform state files
+*.tfstate
+*.tfstate.backup
+
+# Ignore crash logs
+crash.log

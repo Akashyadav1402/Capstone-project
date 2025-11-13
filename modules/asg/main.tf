@@ -5,8 +5,8 @@ resource "aws_launch_template" "lt_private" {
   image_id      = var.ami
   instance_type = var.cpu
   key_name      = var.key_name
-
   vpc_security_group_ids = [var.client_sg_id]
+  user_data = filebase64("${path.module}/app-script.sh")
   tags = {
     Name = "${var.project_name}-private-tpl"
   }
@@ -51,54 +51,5 @@ resource "aws_autoscaling_policy" "scale_up_private" {
 }
 
 
-# Launch Template - Public ASG
 
-resource "aws_launch_template" "lt_public" {
-  name          = "${var.project_name}-public-tpl"
-  image_id      = var.ami
-  instance_type = var.cpu
-  key_name      = var.key_name
-
-  vpc_security_group_ids = [var.client_sg_id]
-  tags = {
-    Name = "${var.project_name}-public-tpl"
-  }
-}
-
-
-# Auto Scaling Group - Public Subnets
-
-resource "aws_autoscaling_group" "asg_public" {
-  name                      = "${var.project_name}-public-asg"
-  max_size                  = var.max_size
-  min_size                  = var.min_size
-  desired_capacity          = var.desired_cap
-  health_check_grace_period = 300
-  health_check_type         = var.asg_health_check_type
-  vpc_zone_identifier       = [var.pub_sub_1a_id, var.pub_sub_2b_id] # Public subnets
-  target_group_arns         = [var.public_tg_arn] # ALB target group for public instances
-
-  enabled_metrics = [
-    "GroupMinSize",
-    "GroupMaxSize",
-    "GroupDesiredCapacity",
-    "GroupInServiceInstances",
-    "GroupTotalInstances"
-  ]
-  metrics_granularity = "1Minute"
-
-  launch_template {
-    id      = aws_launch_template.lt_public.id
-    version = aws_launch_template.lt_public.latest_version
-  }
-}
-
-# Scale-up policy for Public ASG
-resource "aws_autoscaling_policy" "scale_up_public" {
-  name                   = "${var.project_name}-public-asg-scale-up"
-  autoscaling_group_name = aws_autoscaling_group.asg_public.name
-  adjustment_type        = "ChangeInCapacity"
-  scaling_adjustment     = 1
-  cooldown               = 300
-  policy_type            = "SimpleScaling"
-}
+  
